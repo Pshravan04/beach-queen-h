@@ -76,6 +76,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           gold: '#C8973A',
           goldDark: '#A87C2B',
           goldLine: '#DFC184',
+          cardGray: '#676769',
+          cardGold: '#E5A425',
+          cardGoldDark: '#C98E1A',
           ivory: '#FAF7F0',
           ivoryChip: '#F7EFE0',
           navy: '#0C1A2E',
@@ -226,7 +229,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     content: "";
     position: absolute;
     inset: 12px -12px -12px 12px;
-    border: 1px solid var(--gold);
+    border: 1px solid #E5A425;
+    border-radius: 12px;
     opacity: 0.65;
     pointer-events: none;
     z-index: 0;
@@ -343,6 +347,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Native FAQ Accordion (<details> / <summary>) */
   .faq-accordion details {
     border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
     background: #FFFFFF;
     transition: border-color 0.2s ease;
   }
@@ -352,7 +358,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   .faq-accordion details[open] {
-    border-color: var(--gold);
+    border-color: #E5A425;
   }
 
   .faq-accordion summary {
@@ -387,8 +393,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .faq-accordion details[open] .faq-chevron {
     transform: rotate(180deg);
-    background-color: var(--gold);
-    border-color: var(--gold);
+    background-color: #E5A425;
+    border-color: #E5A425;
     color: #FFFFFF;
   }
 
@@ -611,72 +617,79 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <!-- ===================== HERO (BANNER + LEFT WHITE INFO CARD + GOLD LEAD BAR) ===================== -->
     <section class="relative bg-navy">
       <!-- Full-Width Banner Stage -->
-      <div class="relative min-h-[600px] lg:min-h-[650px] flex items-center overflow-hidden">
-        <picture class="absolute inset-0">
-          <source media="(max-width: 1023px)" srcset="assets/hiranandani-versova-hero-banner-mobile.jpeg">
-          <img src="assets/hiranandani-versova-hero-banner-desktop.jpeg"
+      <div class="relative lg:min-h-[650px] flex flex-col lg:flex-row lg:items-center overflow-hidden bg-navy">
+        <!-- Mobile Square Hero Image (< 1024px) -->
+        <div class="lg:hidden w-full aspect-square overflow-hidden bg-navy">
+          <img src="assets/hiranandani-versova-hero-banner-mobile.jpeg"
             alt="Hiranandani Beach Queen Versova"
             fetchpriority="high"
             class="w-full h-full object-cover object-center" />
-        </picture>
-        <div class="absolute inset-0 bg-gradient-to-r from-navy/65 via-navy/25 to-transparent"></div>
+        </div>
 
-        <!-- Left Anchored Sharp White Brochure Card -->
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 pb-20 lg:pb-24">
-          <div class="w-full max-w-[420px] shadow-[0_20px_50px_rgba(15,23,42,0.28)]">
+        <!-- Desktop Full-Bleed Hero Background (1024px+) -->
+        <img src="assets/hiranandani-versova-hero-banner-desktop.jpeg"
+          alt="Hiranandani Beach Queen Versova"
+          fetchpriority="high"
+          class="hidden lg:block absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-navy/65 via-navy/25 to-transparent"></div>
 
-            <!-- Gold Rectangular Top Eyebrow Strip -->
-            <div class="bg-gold text-white px-4 py-2.5 text-center text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em]">
+        <!-- Left Anchored Brochure Card -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 lg:py-12 lg:pb-24">
+          <div class="w-full max-w-[420px] mx-auto lg:mx-0 rounded-[12px] overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.3)] border border-cardGold/40">
+
+            <!-- Gold Top Eyebrow Strip -->
+            <div class="bg-cardGold text-white px-4 py-2.5 text-center text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em]">
               Versova Finest Sea Facing
             </div>
 
-            <!-- Sharp White Info Card -->
-            <div class="bg-white px-5 sm:px-6 py-6 text-center border-x border-b border-goldLine">
-              <h1 class="text-gold font-bold text-2xl sm:text-[1.6rem] leading-tight tracking-[-0.01em]">
+            <!-- White Info Card with #676769 + #E5A425 -->
+            <div class="bg-white px-5 sm:px-6 py-6 text-center">
+              <h1 class="text-cardGold font-bold text-2xl sm:text-[1.6rem] leading-tight tracking-[-0.01em]">
                 Hiranandani Beach Queen Versova
               </h1>
-              <p class="text-navy font-bold text-xs sm:text-[13px] mt-1">
+              <p class="text-cardGray font-bold text-xs sm:text-[13px] mt-1">
                 At Andheri West, Mumbai
               </p>
 
-              <!-- 4 Stacked Solid Gold USP Bars (White Centered Text) -->
+              <!-- 4 Stacked #676769 USP Bars (White Centered Text) -->
               <ul class="mt-4 space-y-2 text-[12.5px] sm:text-[13px] font-semibold text-white">
-                <li class="bg-gold px-3 py-2 text-center leading-snug">
+                <li class="bg-cardGray rounded-[8px] px-3 py-2 text-center leading-snug">
                   <h2>Sea Facing Apartments near Versova Metro, Andheri West</h2>
                 </li>
-                <li class="bg-gold px-3 py-2 text-center leading-snug">
+                <li class="bg-cardGray rounded-[8px] px-3 py-2 text-center leading-snug">
                   Hiranandani New Launch Versova — 4 BHK
                 </li>
-                <li class="bg-gold px-3 py-2 text-center leading-snug">
+                <li class="bg-cardGray rounded-[8px] px-3 py-2 text-center leading-snug">
                   Uninterrupted Sea Views
                 </li>
-                <li class="bg-gold px-3 py-2 text-center leading-snug">
+                <li class="bg-cardGray rounded-[8px] px-3 py-2 text-center leading-snug">
                   350 Sqft Wide Private Deck
                 </li>
               </ul>
 
               <!-- Price Block -->
               <div class="mt-5 pt-4 border-t border-line">
-                <p class="text-xs font-bold uppercase tracking-[0.06em] text-navy leading-snug">
+                <p class="text-xs font-bold uppercase tracking-[0.06em] text-cardGray leading-snug">
                   Hiranandani Luxury Apartments Versova — 4 BHK Sea Facing
                 </p>
-                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-body mt-1.5">
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-cardGray/80 mt-1.5">
                   Price Starts At
                 </p>
-                <p class="mt-1 text-3xl sm:text-[2.1rem] font-extrabold text-gold tabular leading-none">
-                  ₹ 23 Cr* <span class="text-xs font-semibold uppercase tracking-[0.1em] text-navy">Onwards</span>
+                <p class="mt-1 text-3xl sm:text-[2.1rem] font-extrabold text-cardGold tabular leading-none">
+                  ₹ 23 Cr* <span class="text-xs font-semibold uppercase tracking-[0.1em] text-cardGray">Onwards</span>
                 </p>
-                <p class="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-body">
-                  RERA: PR1180002603041 <span class="mx-1.5 text-goldLine">|</span> *T&amp;C Apply
-                </p>
+              
               </div>
 
               <!-- Full-Width Download Brochure Button -->
               <button type="button" onclick="openPopup()"
-                class="mt-4 w-full bg-gold hover:bg-goldDark text-white px-5 py-3 text-[11.5px] font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
+                class="mt-4 w-full rounded-[8px] bg-cardGold hover:bg-cardGoldDark text-white px-5 py-3 text-[13px] font-bold uppercase tracking-[0.12em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
                 <span>Download Brochure</span>
                 <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
               </button>
+                <p class="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-cardGray">
+                  RERA: PR1180002603041 <span class="mx-1.5 text-cardGold">|</span> *T&amp;C Apply
+                </p>
             </div>
 
           </div>
@@ -684,9 +697,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <!-- Overlapping Horizontal Midnight Navy Lead-Capture Bar -->
-      <div class="bg-navy relative z-20">
+      <div class="bg-navy relative z-20 pb-8 lg:pb-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="-mt-12 lg:-mt-14 bg-navy2 p-5 sm:p-6 shadow-[0_18px_45px_rgba(8,18,32,0.45)] border-t-2 border-gold border-x border-b border-gold/35">
+          <div class="mt-0 lg:-mt-14 rounded-[12px] bg-navy2 p-5 sm:p-6 shadow-[0_18px_45px_rgba(8,18,32,0.45)] border-t-2 border-cardGold border-x border-b border-cardGold/35">
             <form id="heroForm" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
               <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
@@ -743,16 +756,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <!-- Left: Sharp Architectural Photo with Offset 1px Gold Frame -->
           <div class="lg:col-span-6">
             <div class="offset-gold-frame">
-              <div class="frame-inner bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
-                <div class="relative aspect-[4/4.3] overflow-hidden group">
+              <div class="frame-inner rounded-[12px] bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
+                <div class="relative rounded-[8px] aspect-[4/4.3] overflow-hidden group">
                   <img src="assets/hiranandani-versova-project-overview.jpg" loading="lazy"
                     alt="Hiranandani Beach Queen Versova - Luxury Residences"
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-navy/75 via-transparent to-transparent"></div>
-                  <div class="absolute bottom-5 left-5 right-5 bg-navy/80 backdrop-blur-sm border-l-2 border-gold px-4 py-3 text-white">
-                    <h3 class="text-base font-bold leading-tight">The Vision</h3>
-                    <p class="text-xs text-white/85 mt-0.5">Seamless indoor-outdoor living</p>
-                  </div>
                 </div>
               </div>
             </div>
@@ -760,7 +768,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
           <!-- Right: Overlapping Crisp White Bordered Content Card -->
           <div class="lg:col-span-6 lg:-ml-12 relative z-10">
-            <div class="bg-white border border-goldLine p-7 sm:p-10 lg:p-11 shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
+            <div class="bg-white rounded-[12px] border border-cardGold/60 p-7 sm:p-10 lg:p-11 shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
               <span class="eyebrow-chip mb-4">About the Project</span>
 
               <h2 class="text-2xl sm:text-[2rem] font-bold text-gold leading-snug tracking-[-0.01em] mb-5">
@@ -769,43 +777,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
               <div class="space-y-4 text-body text-[15px] sm:text-base leading-[1.78]">
                 <p>
-                  <strong class="text-navy font-semibold">Hiranandani Beach Queen Versova</strong> is a premium <strong class="text-navy font-semibold">new launch project in Versova, Mumbai</strong> by the prestigious Hiranandani Communities. Rising 28 storeys above the Arabian Sea, this iconic development offers <strong class="text-navy font-semibold">ultra-luxury 4 BHK apartments in Andheri West</strong>, with spacious layouts ranging from 2,300 to 2,900 sq.ft., where every home captures uninterrupted sea views.
+                  <strong class="text-navy font-semibold">Hiranandani Beach Queen Versova</strong> is a premium <strong class="text-navy font-semibold">new launch project in Versova, Mumbai</strong> by Hiranandani Communities. Rising 28 storeys above the Arabian Sea, it offers <strong class="text-navy font-semibold">ultra-luxury 4 BHK apartments in Andheri West</strong> (2,300 to 2,900 sq.ft.) with uninterrupted sea views.
                 </p>
                 <p>
-                  Expansive sea-facing decks, elegant interiors, and abundant natural light create homes that perfectly balance luxury and comfort. Complemented by thoughtfully curated wellness, recreation, and lifestyle amenities, Beach Queen delivers an elevated living experience in one of Mumbai's most sought-after neighbourhoods.
-                </p>
-                <p>
-                  If you're looking to <strong class="text-navy font-semibold">buy a flat in Versova</strong>, <strong class="text-navy font-semibold">sea facing apartments in Mumbai</strong>, or a premium <strong class="text-navy font-semibold">4 BHK in Andheri West, Hiranandani Beach Queen Versova</strong> offers a once-in-a-generation opportunity to own a luxury home near Versova Metro where timeless design, iconic architecture, and breathtaking Arabian Sea views come together.
+                  Featuring expansive sea-facing decks, elegant interiors, and curated lifestyle amenities near Versova Metro, <strong class="text-navy font-semibold">Hiranandani Beach Queen Versova</strong> blends timeless architecture with elevated coastal living.
                 </p>
               </div>
 
-              <!-- Crisp 2x2 Architectural Feature Grid -->
-              <ul class="mt-7 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <li class="flex items-center gap-3 border border-line bg-ivory/60 px-3.5 py-3">
-                  <span class="w-8 h-8 bg-white border border-goldLine text-gold flex items-center justify-center shrink-0">
-                    <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i>
-                  </span>
-                  <span class="text-navy font-medium text-[13px] leading-snug">Hiranandani New Launch Project in Versova Mumbai</span>
-                </li>
-                <li class="flex items-center gap-3 border border-line bg-ivory/60 px-3.5 py-3">
-                  <span class="w-8 h-8 bg-white border border-goldLine text-gold flex items-center justify-center shrink-0">
-                    <i data-lucide="pen-tool" class="w-4 h-4" aria-hidden="true"></i>
-                  </span>
-                  <span class="text-navy font-medium text-[13px] leading-snug">350 Sqft wide private deck</span>
-                </li>
-                <li class="flex items-center gap-3 border border-line bg-ivory/60 px-3.5 py-3">
-                  <span class="w-8 h-8 bg-white border border-goldLine text-gold flex items-center justify-center shrink-0">
-                    <i data-lucide="droplets" class="w-4 h-4" aria-hidden="true"></i>
-                  </span>
-                  <span class="text-navy font-medium text-[13px] leading-snug">Sea Facing Flats near Versova Metro Station</span>
-                </li>
-                <li class="flex items-center gap-3 border border-line bg-ivory/60 px-3.5 py-3">
-                  <span class="w-8 h-8 bg-white border border-goldLine text-gold flex items-center justify-center shrink-0">
-                    <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
-                  </span>
-                  <span class="text-navy font-medium text-[13px] leading-snug">35+ World-Class Amenities</span>
-                </li>
-              </ul>
+              <div class="mt-7">
+                <button type="button" onclick="openPopup()"
+                  class="rounded-[8px] bg-cardGold hover:bg-cardGoldDark text-white px-7 py-3.5 text-[13px] font-bold uppercase tracking-[0.12em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Download Brochure</span>
+                  <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -830,60 +815,60 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="grid md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto reveal-on-scroll">
 
           <!-- Card 1: 2300 sq.ft -->
-          <article class="bg-white border border-line hover:border-gold transition-colors duration-200 p-8 sm:p-9 flex flex-col text-center shadow-[0_6px_24px_rgba(15,23,42,0.04)]">
+          <article class="bg-white rounded-[12px] border border-cardGray/30 hover:border-cardGold transition-colors duration-200 p-8 sm:p-9 flex flex-col text-center shadow-[0_8px_28px_rgba(15,23,42,0.05)]">
             <div class="flex justify-center mb-5">
-              <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold uppercase tracking-[0.14em] px-4 py-1.5">
+              <span class="rounded-[6px] bg-cardGray text-white text-xs font-bold uppercase tracking-[0.14em] px-4 py-1.5">
                 4 BHK
               </span>
             </div>
 
             <div class="pb-6 border-b border-line">
-              <h3 class="text-5xl sm:text-6xl font-bold text-navy tabular leading-none">2300</h3>
-              <p class="text-xs font-bold uppercase tracking-[0.16em] text-gold mt-2">
+              <h3 class="text-5xl sm:text-6xl font-bold text-cardGray tabular leading-none">2300</h3>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-cardGold mt-2">
                 SQ.FT. RERA CARPET
               </p>
             </div>
 
             <div class="py-6 space-y-1 flex-1 flex flex-col justify-center">
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-body">Starting From</p>
-              <p class="text-3xl font-bold text-gold tabular">₹ 23 Cr* Onwards</p>
-              <p class="text-xs font-medium text-body pt-1">RERA: PR1180002603041</p>
+              <p class="text-xs font-bold uppercase tracking-[0.14em] text-cardGray">Starting From</p>
+              <p class="text-3xl font-bold text-cardGold tabular">₹ 23 Cr* Onwards</p>
+              <p class="text-xs font-medium text-cardGray pt-1">RERA: PR1180002603041</p>
             </div>
 
             <button type="button" onclick="openPopup()"
-              class="w-full bg-gold hover:bg-goldDark text-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
+              class="w-full rounded-[8px] bg-cardGold hover:bg-cardGoldDark text-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
               <span>Enquire Now</span>
               <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
             </button>
           </article>
 
-          <!-- Card 2: 2800 sq.ft (Featured #0C1A2E + Gold Border + Straddling Tab) -->
-          <article class="relative bg-navy text-white border-2 border-gold p-8 sm:p-9 flex flex-col text-center shadow-[0_18px_42px_rgba(12,26,46,0.28)] md:-my-2">
-            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-white text-xs font-bold uppercase tracking-[0.14em] px-4 py-1 whitespace-nowrap">
+          <!-- Card 2: 2800 sq.ft (Featured #676769 + #E5A425 Border + Straddling Tab) -->
+          <article class="relative rounded-[12px] bg-cardGray text-white border-2 border-cardGold p-8 sm:p-9 flex flex-col text-center shadow-[0_18px_42px_rgba(12,26,46,0.22)] md:-my-2">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-[6px] bg-cardGold text-white text-xs font-bold uppercase tracking-[0.14em] px-4 py-1 whitespace-nowrap">
               Most Popular
             </span>
 
             <div class="flex justify-center mb-5 mt-1">
-              <span class="bg-gold text-white text-xs font-bold uppercase tracking-[0.14em] px-4 py-1.5">
+              <span class="rounded-[6px] bg-cardGold text-white text-xs font-bold uppercase tracking-[0.14em] px-4 py-1.5">
                 4 BHK
               </span>
             </div>
 
-            <div class="pb-6 border-b border-gold/35">
+            <div class="pb-6 border-b border-white/20">
               <h3 class="text-5xl sm:text-6xl font-bold text-white tabular leading-none">2800</h3>
-              <p class="text-xs font-bold uppercase tracking-[0.16em] text-gold mt-2">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-cardGold mt-2">
                 SQ.FT. RERA CARPET
               </p>
             </div>
 
             <div class="py-6 space-y-1 flex-1 flex flex-col justify-center">
-              <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/65">Starting From</p>
-              <p class="text-3xl font-bold text-gold tabular">₹ On Request</p>
-              <p class="text-xs font-medium text-white/75 pt-1">RERA: PR1180002603041</p>
+              <p class="text-xs font-bold uppercase tracking-[0.14em] text-white/80">Starting From</p>
+              <p class="text-3xl font-bold text-cardGold tabular">₹ On Request</p>
+              <p class="text-xs font-medium text-white/85 pt-1">RERA: PR1180002603041</p>
             </div>
 
             <button type="button" onclick="openPopup()"
-              class="w-full bg-gold hover:bg-goldDark text-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
+              class="w-full rounded-[8px] bg-cardGold hover:bg-cardGoldDark text-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
               <span>Enquire Now</span>
               <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
             </button>
@@ -911,7 +896,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
           <!-- Master Plan -->
           <div class="offset-gold-frame">
-            <article class="frame-inner bg-white border border-line hover:border-gold transition-colors shadow-[0_8px_28px_rgba(15,23,42,0.05)] group">
+            <article class="frame-inner rounded-[12px] overflow-hidden bg-white border border-line hover:border-cardGold transition-colors shadow-[0_8px_28px_rgba(15,23,42,0.05)] group">
               <div class="px-6 py-4 border-b border-line flex items-center justify-between">
                 <h3 class="text-base font-bold uppercase tracking-[0.1em] text-navy">Master Plan</h3>
                 <span class="text-xs font-bold uppercase tracking-[0.14em] text-gold bg-ivoryChip border border-goldLine px-2.5 py-1">Preview</span>
@@ -940,7 +925,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
           <!-- Floor Plan -->
           <div class="offset-gold-frame">
-            <article class="frame-inner bg-white border border-line hover:border-gold transition-colors shadow-[0_8px_28px_rgba(15,23,42,0.05)] group">
+            <article class="frame-inner rounded-[12px] overflow-hidden bg-white border border-line hover:border-cardGold transition-colors shadow-[0_8px_28px_rgba(15,23,42,0.05)] group">
               <div class="px-6 py-4 border-b border-line flex items-center justify-between">
                 <h3 class="text-base font-bold uppercase tracking-[0.1em] text-navy">Floor Plan</h3>
                 <span class="text-xs font-bold uppercase tracking-[0.14em] text-gold bg-ivoryChip border border-goldLine px-2.5 py-1">Preview</span>
@@ -997,11 +982,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12 reveal-on-scroll">
 
           <!-- 1 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/infinity_pool.png" alt="Infinity Edge Pool at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="waves" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Infinity Edge Pool</h3>
@@ -1009,11 +994,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 2 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/private_beach.png" alt="Private Beach Access at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="sun" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Private Beach Access</h3>
@@ -1021,11 +1006,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 3 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/luxury_spa.png" alt="Luxury Spa and Wellness at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="flower-2" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Luxury Spa &amp; Wellness</h3>
@@ -1033,11 +1018,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 4 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/rooftop_lounge.png" alt="Rooftop Lounge at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="wine" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Rooftop Lounge</h3>
@@ -1045,11 +1030,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 5 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/modern_gym.png" alt="State-of-the-Art Gym at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="dumbbell" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">State-of-the-Art Gym</h3>
@@ -1057,11 +1042,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 6 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/private_cinema.png" alt="Private Cinema at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="film" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Private Cinema</h3>
@@ -1069,11 +1054,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 7 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/yoga_pavilion.png" alt="Yoga Pavilion at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="wind" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Yoga Pavilion</h3>
@@ -1081,11 +1066,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </article>
 
           <!-- 8 -->
-          <article class="group relative aspect-[4/3.6] overflow-hidden border border-line bg-navy">
+          <article class="group relative rounded-[12px] aspect-[4/3.6] overflow-hidden border border-cardGray/25 bg-cardGray">
             <img src="assets/images/fine_dining.png" alt="Fine Dining at Hiranandani Beach Queen Versova" loading="lazy"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div class="absolute inset-x-2.5 bottom-2.5 bg-navy/85 backdrop-blur-sm border border-white/10 p-2.5 flex items-center gap-3 text-white">
-              <span class="w-8 h-8 bg-gold text-white flex items-center justify-center shrink-0">
+            <div class="absolute inset-x-2.5 bottom-2.5 rounded-[8px] bg-cardGray/90 backdrop-blur-sm border border-white/15 p-2.5 flex items-center gap-3 text-white">
+              <span class="w-8 h-8 rounded-[6px] bg-cardGold text-white flex items-center justify-center shrink-0">
                 <i data-lucide="utensils" class="w-4 h-4" aria-hidden="true"></i>
               </span>
               <h3 class="text-sm font-bold leading-snug">Fine Dining Restaurant</h3>
@@ -1095,7 +1080,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
 
         <!-- Clean Midnight Navy Highlight Strip -->
-        <div class="bg-navy border border-gold/40 px-6 sm:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="rounded-[12px] bg-cardGray border border-cardGold/50 px-6 sm:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-6">
           <div class="flex items-center gap-4 text-center md:text-left">
             <span class="hidden sm:flex w-10 h-10 bg-navy2 border border-gold text-gold items-center justify-center shrink-0">
               <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
@@ -1136,7 +1121,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <div class="offset-gold-frame reveal-on-scroll">
           <div class="frame-inner bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
-            <div class="relative overflow-hidden group bg-navy">
+            <div class="relative rounded-[8px] overflow-hidden group bg-navy">
               <img src="assets/images/gallery_tower.png" alt="Hiranandani Beach Queen Versova Project Gallery" loading="lazy"
                 class="w-full h-[280px] sm:h-[420px] lg:h-[520px] object-cover object-[center_40%] blur-[5px] brightness-75 scale-105 group-hover:scale-110 transition-transform duration-700" />
               <div class="absolute inset-0 bg-navy/25 flex items-center justify-center p-6">
@@ -1179,19 +1164,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <span>Connectivity</span>
               </h3>
               <ul class="grid sm:grid-cols-2 gap-2.5">
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Versova Metro Station</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">3 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Andheri Railway Station</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">8 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Western Express Highway</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">5 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Chhatrapati Shivaji Airport</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">15 min</span>
                 </li>
@@ -1205,19 +1190,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <span>Lifestyle</span>
               </h3>
               <ul class="grid sm:grid-cols-2 gap-2.5">
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Versova Beach</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">1 min walk</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Juhu Beach</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">10 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Infinity Mall</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">8 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Bandra-Kurla Complex</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">25 min</span>
                 </li>
@@ -1231,15 +1216,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 <span>Healthcare &amp; Education</span>
               </h3>
               <ul class="grid sm:grid-cols-2 gap-2.5">
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Kokilaben Hospital</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">7 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">Lilavati Hospital</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">12 min</span>
                 </li>
-                <li class="bg-white border border-line px-3.5 py-3 flex items-center justify-between gap-2 sm:col-span-2">
+                <li class="bg-white rounded-[10px] border border-cardGray/20 px-3.5 py-3 flex items-center justify-between gap-2 sm:col-span-2">
                   <span class="text-navy font-medium text-[13px] leading-snug">DSB International School</span>
                   <span class="bg-ivoryChip border border-goldLine text-goldDark text-xs font-bold px-2.5 py-1 tabular shrink-0">5 min</span>
                 </li>
@@ -1251,8 +1236,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <!-- Right Column: White-Matted Google Map + Offset Gold Frame + Floating Badge -->
           <div class="lg:col-span-6">
             <div class="offset-gold-frame">
-              <div class="frame-inner bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
-                <div class="relative h-[340px] sm:h-[380px] bg-ice">
+              <div class="frame-inner rounded-[12px] bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
+                <div class="relative rounded-[8px] h-[340px] sm:h-[380px] overflow-hidden bg-ice">
                   <iframe
                     src="https://maps.google.com/maps?q=Versova,Mumbai&t=&z=14&ie=UTF8&iwloc=&output=embed"
                     width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
@@ -1260,7 +1245,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     title="Hiranandani Beach Queen Versova Location Map"></iframe>
                 </div>
 
-                <div class="bg-navy border-t border-gold/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="mt-2.5 rounded-[8px] bg-cardGray border-t-2 border-cardGold p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h3 class="text-gold font-bold text-base mb-1">Stay Close, Stay Connected</h3>
                     <p class="text-white/80 text-xs leading-relaxed">
@@ -1294,7 +1279,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
 
         <!-- Centered Sharp Video Showcase Card with Clean White Footer Bar -->
-        <div class="reveal-on-scroll bg-white border border-gold/40 shadow-[0_24px_60px_rgba(8,18,32,0.45)] overflow-hidden">
+        <div class="reveal-on-scroll rounded-[12px] bg-white border border-cardGold/50 shadow-[0_24px_60px_rgba(8,18,32,0.45)] overflow-hidden">
           <div class="relative aspect-[16/9] overflow-hidden group bg-navy">
             <img alt="Hiranandani Beach Queen Versova Virtual Tour" loading="lazy"
               class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
@@ -1339,38 +1324,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
 
         <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14 reveal-on-scroll">
-          <li class="bg-white border border-line border-t-2 border-t-gold p-6 flex flex-col gap-3">
+          <li class="rounded-[12px] bg-white border border-cardGray/25 border-t-4 border-t-cardGold p-6 flex flex-col gap-3">
             <span class="w-9 h-9 bg-ivoryChip border border-goldLine text-goldDark font-bold text-xs tabular flex items-center justify-center">01</span>
             <p class="text-body text-xs sm:text-[13px] leading-relaxed"><strong class="block text-navy font-bold text-sm mb-1">Show Interest:</strong> Fill in the enquiry form to register yourself for Hiranandani Beach Queen Versova pre-launch.</p>
           </li>
-          <li class="bg-white border border-line border-t-2 border-t-gold p-6 flex flex-col gap-3">
+          <li class="rounded-[12px] bg-white border border-cardGray/25 border-t-4 border-t-cardGold p-6 flex flex-col gap-3">
             <span class="w-9 h-9 bg-ivoryChip border border-goldLine text-goldDark font-bold text-xs tabular flex items-center justify-center">02</span>
             <p class="text-body text-xs sm:text-[13px] leading-relaxed"><strong class="block text-navy font-bold text-sm mb-1">Receive Project Info:</strong> Our team will share brochures, floor plans, launch details, and pre-launch offers.</p>
           </li>
-          <li class="bg-white border border-line border-t-2 border-t-gold p-6 flex flex-col gap-3">
+          <li class="rounded-[12px] bg-white border border-cardGray/25 border-t-4 border-t-cardGold p-6 flex flex-col gap-3">
             <span class="w-9 h-9 bg-ivoryChip border border-goldLine text-goldDark font-bold text-xs tabular flex items-center justify-center">03</span>
             <p class="text-body text-xs sm:text-[13px] leading-relaxed"><strong class="block text-navy font-bold text-sm mb-1">Plan a Visit:</strong> Schedule a site visit to the project location or opt for a virtual presentation for complete clarity.</p>
           </li>
-          <li class="bg-white border border-line border-t-2 border-t-gold p-6 flex flex-col gap-3">
+          <li class="rounded-[12px] bg-white border border-cardGray/25 border-t-4 border-t-cardGold p-6 flex flex-col gap-3">
             <span class="w-9 h-9 bg-ivoryChip border border-goldLine text-goldDark font-bold text-xs tabular flex items-center justify-center">04</span>
             <p class="text-body text-xs sm:text-[13px] leading-relaxed"><strong class="block text-navy font-bold text-sm mb-1">Select Your Apartment:</strong> Choose your preferred 4 BHK unit, floor plan, and tower that matches your lifestyle and budget.</p>
           </li>
-          <li class="bg-white border border-line border-t-2 border-t-gold p-6 flex flex-col gap-3">
+          <li class="rounded-[12px] bg-white border border-cardGray/25 border-t-4 border-t-cardGold p-6 flex flex-col gap-3">
             <span class="w-9 h-9 bg-ivoryChip border border-goldLine text-goldDark font-bold text-xs tabular flex items-center justify-center">05</span>
             <p class="text-body text-xs sm:text-[13px] leading-relaxed"><strong class="block text-navy font-bold text-sm mb-1">Secure Your Unit:</strong> Block your chosen flat by paying the pre-launch booking amount to lock in early-buyer benefits.</p>
           </li>
-          <li class="bg-white border border-line border-t-2 border-t-gold p-6 flex flex-col gap-3">
+          <li class="rounded-[12px] bg-white border border-cardGray/25 border-t-4 border-t-cardGold p-6 flex flex-col gap-3">
             <span class="w-9 h-9 bg-ivoryChip border border-goldLine text-goldDark font-bold text-xs tabular flex items-center justify-center">06</span>
             <p class="text-body text-xs sm:text-[13px] leading-relaxed"><strong class="block text-navy font-bold text-sm mb-1">Complete Paperwork:</strong> Get end-to-end assistance with agreements, payment schedules, and documentation.</p>
           </li>
-          <li class="bg-ivory border border-goldLine border-t-2 border-t-gold p-6 flex flex-col gap-3 lg:col-span-2 lg:flex-row lg:items-center lg:gap-5">
+          <li class="rounded-[12px] bg-ivory border border-cardGold/60 border-t-4 border-t-cardGold p-6 flex flex-col gap-3 lg:col-span-2 lg:flex-row lg:items-center lg:gap-5">
             <span class="w-11 h-11 bg-gold text-white font-bold text-sm tabular flex items-center justify-center shrink-0">07</span>
             <p class="text-body text-[13px] sm:text-sm leading-relaxed"><strong class="block text-navy font-bold text-sm sm:text-base mb-1">Stay Updated &amp; Possession:</strong> Receive construction and RERA updates regularly, and take possession of your home by 2030.</p>
           </li>
         </ol>
 
         <!-- Clean Sharp Split Brochure Form Card -->
-        <div class="reveal-on-scroll border border-goldLine grid lg:grid-cols-12 shadow-[0_12px_36px_rgba(15,23,42,0.06)]">
+        <div class="reveal-on-scroll rounded-[12px] overflow-hidden border border-cardGold/60 grid lg:grid-cols-12 shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
 
           <div class="lg:col-span-5 bg-navy text-white p-8 sm:p-10 flex flex-col justify-between">
             <div>
@@ -1480,7 +1465,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4 mb-8">
-              <div class="bg-navy2 border border-gold/30 p-5 flex items-start gap-3.5">
+              <div class="rounded-[12px] bg-cardGray border border-cardGold/50 p-5 flex items-start gap-3.5">
                 <span class="w-9 h-9 bg-gold/15 border border-gold text-gold flex items-center justify-center shrink-0">
                   <i data-lucide="circle-check" class="w-4 h-4" aria-hidden="true"></i>
                 </span>
@@ -1489,7 +1474,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   <p class="text-xs text-white/75 leading-relaxed">Ethical practices and clear communication at every step.</p>
                 </div>
               </div>
-              <div class="bg-navy2 border border-gold/30 p-5 flex items-start gap-3.5">
+              <div class="rounded-[12px] bg-cardGray border border-cardGold/50 p-5 flex items-start gap-3.5">
                 <span class="w-9 h-9 bg-gold/15 border border-gold text-gold flex items-center justify-center shrink-0">
                   <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
                 </span>
@@ -1523,12 +1508,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <!-- Right: Offset Gold Frame Portrait -->
           <div class="lg:col-span-5 order-1 lg:order-2">
             <div class="offset-gold-frame">
-              <div class="frame-inner bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
-                <div class="relative aspect-[4/4.6] overflow-hidden group">
+              <div class="frame-inner rounded-[12px] bg-white p-2.5 border border-line shadow-[0_12px_36px_rgba(15,23,42,0.08)]">
+                <div class="relative rounded-[8px] aspect-[4/4.6] overflow-hidden group">
                   <img src="assets/hiranandani-versova-developer-bricksbazar.jpg"
                     alt="Hiranandani Communities - Architectural Excellence" loading="lazy"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div class="absolute bottom-4 left-4 right-4 bg-white border-l-2 border-gold p-4 shadow-md flex items-center gap-3.5">
+                  <div class="absolute bottom-4 left-4 right-4 rounded-[8px] bg-white border-l-4 border-cardGold p-4 shadow-md flex items-center gap-3.5">
                     <span class="w-10 h-10 bg-navy text-gold flex items-center justify-center shrink-0">
                       <i data-lucide="award" class="w-5 h-5" aria-hidden="true"></i>
                     </span>
@@ -1719,9 +1704,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- ===================== ENQUIRY DIALOG (#0C1A2E + #C8973A) ===================== -->
   <dialog id="enquiry-dialog" closedby="any" aria-labelledby="popup-title">
-    <div class="bg-white border-2 border-gold shadow-2xl relative p-7 sm:p-9">
-      <!-- Top Navy + Gold Accent Bar -->
-      <div class="absolute top-0 inset-x-0 h-1.5 bg-navy" aria-hidden="true"></div>
+    <div class="rounded-[12px] overflow-hidden bg-white border-2 border-cardGold shadow-2xl relative p-7 sm:p-9">
+      <!-- Top Gold Accent Bar -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-cardGold" aria-hidden="true"></div>
 
       <!-- Close Button -->
       <button type="button" onclick="closePopup()" aria-label="Close enquiry dialog"
