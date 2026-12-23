@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://newlaunchofficial.in/hiranandani-versova-beach-queen/sitemap.xml

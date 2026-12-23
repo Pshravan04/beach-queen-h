@@ -1,0 +1,18 @@
+# Security rules for the Hiranandani Beach Queen Versova landing page
+
+# Do not list folder contents
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block hidden folders and files such as .freebuff
+  RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+  # Block library code and old files from direct web access
+  RewriteRule ^PHPMailer/ - [F,L]
+  RewriteRule ^(default\.php|form-handler\.php|debug-log\.txt)$ - [F,L]
+
+  # Block log files
+  RewriteRule \.log$ - [F,L]
+</IfModule>
