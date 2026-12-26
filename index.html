@@ -703,48 +703,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="bg-navy relative z-20 pb-8 lg:pb-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="mt-0 lg:-mt-14 rounded-[12px] bg-navy2 p-5 sm:p-6 shadow-[0_18px_45px_rgba(8,18,32,0.45)] border-t-2 border-cardGold border-x border-b border-cardGold/35">
-            <form id="heroForm" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+            <form id="heroForm" class="space-y-4">
               <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-              <div class="lg:col-span-3 text-white lg:pr-2">
-                <h3 class="text-base sm:text-lg font-bold uppercase tracking-[0.04em] leading-tight text-gold">
-                  Get The Best Quote
-                </h3>
-                <p class="text-[13px] text-white/80 font-normal mt-1 leading-snug">
-                  Schedule your site visit and get complete price breakup
+              <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 pb-3 border-b border-white/10">
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <h3 class="text-base sm:text-lg font-bold uppercase tracking-[0.06em] leading-tight text-gold whitespace-nowrap">
+                    Schedule Your Site Visit
+                  </h3>
+                  <p class="text-[13px] text-white/80 font-normal leading-snug">
+                    Book an exclusive beachfront walkthrough &amp; price breakup
+                  </p>
+                </div>
+                <p class="text-xs text-white/70 shrink-0">
+                  By submitting, you agree to our
+                  <a href="privacy-policy.html" class="underline underline-offset-2 text-gold hover:text-white font-medium">privacy policy</a>
                 </p>
               </div>
 
-              <div class="lg:col-span-2">
-                <label for="name" class="visually-hidden">Your Full Name</label>
-                <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your Full Name *"
-                  class="w-full h-11 bg-white px-3.5 text-[13px] sm:text-sm text-navy placeholder:text-gray-400 border border-transparent focus:border-gold outline-none transition-colors" />
-              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-center">
+                <div class="lg:col-span-3">
+                  <label for="name" class="visually-hidden">Your Full Name</label>
+                  <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your Full Name *"
+                    class="w-full h-11 rounded-[6px] bg-white px-4 text-sm text-navy placeholder:text-gray-400 border border-transparent focus:border-gold outline-none transition-colors" />
+                </div>
 
-              <div class="lg:col-span-2">
-                <label for="mobile" class="visually-hidden">Your Mobile Number</label>
-                <input id="mobile" name="phone" type="tel" required autocomplete="tel" placeholder="Your Mobile Number *"
-                  class="w-full h-11 bg-white px-3.5 text-[13px] sm:text-sm text-navy placeholder:text-gray-400 border border-transparent focus:border-gold outline-none transition-colors" />
-              </div>
+                <div class="lg:col-span-3">
+                  <label for="mobile" class="visually-hidden">Your Mobile Number</label>
+                  <input id="mobile" name="phone" type="tel" required autocomplete="tel" placeholder="Your Mobile Number *"
+                    class="w-full h-11 rounded-[6px] bg-white px-4 text-sm text-navy placeholder:text-gray-400 border border-transparent focus:border-gold outline-none transition-colors" />
+                </div>
 
-              <div class="lg:col-span-2">
-                <label for="email" class="visually-hidden">Your Email Address</label>
-                <input id="email" name="email" type="email" required autocomplete="email" placeholder="Your Email Address *"
-                  class="w-full h-11 bg-white px-3.5 text-[13px] sm:text-sm text-navy placeholder:text-gray-400 border border-transparent focus:border-gold outline-none transition-colors" />
-              </div>
+                <div class="lg:col-span-3">
+                  <label for="email" class="visually-hidden">Your Email Address</label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="Your Email Address *"
+                    class="w-full h-11 rounded-[6px] bg-white px-4 text-sm text-navy placeholder:text-gray-400 border border-transparent focus:border-gold outline-none transition-colors" />
+                </div>
 
-              <div class="lg:col-span-3">
-                <button type="submit"
-                  class="w-full h-11 bg-gold hover:bg-goldDark text-white px-4 text-xs font-bold uppercase tracking-[0.1em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
-                  <span>Book Your Private Preview</span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-                </button>
+                <div class="lg:col-span-3">
+                  <button type="submit"
+                    class="w-full h-11 rounded-[6px] bg-gold hover:bg-goldDark text-white px-5 text-xs font-bold uppercase tracking-[0.1em] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+                    <span>Book Your Private Preview</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  </button>
+                </div>
               </div>
             </form>
-            <p class="text-xs text-white/75 text-center lg:text-right mt-2.5">
-              By submitting, you agree to our
-              <a href="privacy-policy.html" class="underline underline-offset-2 text-gold hover:text-white font-medium">privacy policy</a>
-            </p>
           </div>
         </div>
       </div>
